@@ -1,0 +1,30 @@
+# Non-Recursive Method
+def fibonacci_iterative(n):
+    a, b = 0, 1
+    for i in range(n):
+        a, b = b, a + b
+    return a
+
+
+# Recursive Method
+def fibonacci_recursive(n):
+    if n <= 1:
+        return n
+    return fibonacci_recursive(n-1) + fibonacci_recursive(n-2)
+
+
+# Main Program
+n = int(input("Enter the value of n: "))
+
+if n < 0:
+    print("Enter a non-negative number")
+else:
+    print("\nNon-Recursive Method")
+    print("Fibonacci number:", fibonacci_iterative(n))
+    print("Time Complexity: O(n)")
+    print("Space Complexity: O(1)")
+
+    print("\nRecursive Method")
+    print("Fibonacci number:", fibonacci_recursive(n))
+    print("Time Complexity: O(2^n)")
+    print("Space Complexity: O(n)")
