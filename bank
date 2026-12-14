@@ -1,0 +1,34 @@
+
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Bank {
+
+    mapping(address => uint) public balanceOf;
+
+    // Deposit money
+    function deposit() public payable {
+        require(msg.value > 0, "Enter valid amount");
+
+        balanceOf[msg.sender] += msg.value;
+    }
+
+    // Withdraw money
+    function withdraw() public {
+        uint amount = balanceOf[msg.sender];
+
+        require(amount > 0, "Insufficient balance");
+
+        // Update balance before transfer
+        balanceOf[msg.sender] = 0;
+
+        (bool success, ) = payable(msg.sender).call{value: amount}("");
+
+        require(success, "Transfer failed");
+    }
+
+    // Show balance
+    function showBalance() public view returns (uint) {
+        return balanceOf[msg.sender];
+    }
+}
