@@ -1,44 +1,48 @@
-
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
 contract StudentData {
-
-    // Structure
+// Structure to store student details
     struct Student {
-        uint id;
+        uint rollNo;
         string name;
         uint age;
+        string course;
     }
 
-    // Array
+    // Array to store multiple students
     Student[] public students;
 
-    // Add student details
+    // Function to add student details
     function addStudent(
-        uint _id,
+        uint _rollNo,
         string memory _name,
-        uint _age
+        uint _age,
+        string memory _course
     ) public {
-        students.push(Student(_id, _name, _age));
+        students.push(Student(_rollNo, _name, _age, _course));
     }
 
-    // Display student details
-    function getStudent(uint index)
-        public view returns(uint, string memory, uint)
+    // Function to get student details
+    function getStudent(uint _index)
+        public
+        view
+        returns (uint, string memory, uint, string memory)
     {
-        Student memory s = students[index];
-        return (s.id, s.name, s.age);
+        Student memory s = students[_index];
+        return (s.rollNo, s.name, s.age, s.course);
     }
 
-    // Count students
-    function countStudents() public view returns(uint) {
+    // Function to get total number of students
+    function getStudentCount() public view returns (uint) {
         return students.length;
     }
 
-    // Receive Ether
-    receive() external payable {}
-
     // Fallback function
-    fallback() external payable {}
+    fallback() external payable {
+
+    }
+    receive() external payable{
+        
+    }
 }
