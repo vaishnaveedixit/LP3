@@ -1,0 +1,37 @@
+
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract EmployeeDetails {
+
+    struct Employee {
+        uint id;
+        string name;
+        uint salary;
+        string joiningDate;
+    }
+
+    Employee public emp;
+
+    // Store employee details
+    function setEmployee(
+        uint _id,
+        string memory _name,
+        uint _salary,
+        string memory _date
+    ) public {
+        emp = Employee(_id, _name, _salary, _date);
+    }
+
+    // Display employee details
+    function getEmployee()
+        public view returns(uint, string memory, uint, string memory)
+    {
+        return (
+            emp.id,
+            emp.name,
+            emp.salary,
+            emp.joiningDate
+        );
+    }
+}
